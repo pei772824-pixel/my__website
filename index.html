@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>收縮側邊欄示範</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", sans-serif;
+        background: #e9ebf3;
+      }
+      .sidebar {
+        width: 230px;
+        height: 100vh;
+        background: #1e2639;
+        position: fixed;
+        transition: 0.3s ease;
+        overflow: hidden;
+        padding-top: 20px;
+      }
+      .sidebar.collapsed {
+        width: 70px;
+      }
+      .toggle-btn {
+        position: absolute;
+        top: 10px;
+        right: -20px;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+      .avatar-box {
+        text-align: center;
+        margin-bottom: 20px;
+        transition: 0.3s;
+      }
+      .avatar-box img {
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        transition: 0.3s;
+      }
+      .sidebar.collapsed .avatar-box img {
+        width: 35px;
+        height: 35px;
+      }
+      .menu a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 20px;
+        font-size: 15px;
+        color: #fff;
+        text-decoration: none;
+        margin: 6px 0;
+        border-radius: 10px;
+        transition: 0.2s;
+      }
+      .menu a:hover,
+      .menu a.active {
+        background: linear-gradient(90deg, #6a5af9, #8b5cf6);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.collapsed .menu a {
+        justify-content: center;
+      }
+      .sidebar.collapsed .menu a .label {
+        display: none;
+      }
+      .main {
+        padding-left: 230px;
+        transition: 0.3s;
+      }
+      .sidebar.collapsed ~ .main {
+        padding-left: 70px;
+      }
+      .card-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .banner img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+      }
+      /* ★ 改成橫向排列 */
+      .features-row {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        margin-top: 24px;
+        padding-bottom: 10px;
+      }
+      .feature-card {
+        min-width: 260px;
+        background: #fff;
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 6px 18px rgba(21, 30, 48, 0.08);
+        transition: 0.45s cubic-bezier(0.22, 0.9, 0.24, 1);
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 30px rgba(21, 30, 48, 0.12);
+      }
+      .feature-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6a5af9, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .feature-icon.personal {
+        padding: 6px;
+      }
+      .feature-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .feature-card h3 {
+        font-size: 16px;
+        margin: 0 0 6px;
+        color: #1e2639;
+      }
+      .feature-card p {
+        font-size: 13px;
+        color: #56606f;
+        margin: 0;
+      }
+      @media (max-width: 700px) {
+        .sidebar {
+          position: fixed;
+          left: 0;
+          bottom: 0;
+          top: auto;
+          height: auto;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          padding: 8px 12px;
+          border-radius: 12px 12px 0 0;
+        }
+        .sidebar.collapsed {
+          height: 64px;
+        }
+        .sidebar .menu {
+          display: flex;
+          gap: 8px;
+          overflow: auto;
+        }
+        .sidebar .menu a {
+          padding: 8px 10px;
+          border-radius: 8px;
+        }
+        .main {
+          padding-left: 0;
+          padding-bottom: 88px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="toggle-btn" onclick="toggleSidebar()">◀</div>
+      <div class="avatar-box"><img src="1.png" alt="avatar" /></div>
+      <div class="menu">
+        <a href="#" class="active"
+          ><span class="icon">🌐</span><span class="label">儀表板</span></a
+        >
+        <a href="#"
+          ><span class="icon">📆</span><span class="label">日曆</span></a
+        >
+        <a href="#"
+          ><span class="icon">🔔</span><span class="label">通知</span></a
+        >
+        <a href="website.html" target="_blank">
+        <span class="icon">💡</span><span class="label">我的品牌</span></a
+        >
+        <!-- ★ 已替換為你的超連結 -->
+        <a href="media.html" target="_blank">
+          <span class="icon">⭐</span><span class="label">關於我</span>
+        </a>
+
+        <a href="#"
+          ><span class="icon">⚙️</span><span class="label">設定</span></a
+        >
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="card-container">
+        <div class="banner"><img src="11.png" /></div>
+        <p style="margin-top: 15px; font-size: 15px; color: #333">
+          這裡是橫幅下方的文字說明區域，可放置公告、提示訊息或其他描述內容。
+        </p>
+
+        <!-- ★ 改為橫向排列的內容 -->
+        <div class="features-row">
+          <article class="feature-card">
+            <div class="feature-icon personal">
+              <img src="1.png" alt="user" />
+            </div>
+            <div>
+              <h3>緊湊設計</h3>
+              <p>展開寬度優化至 200px，收合至 70px，版面更精簡貼合。</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-user-circle fa-2x"></i>
+            </div>
+            <div>
+              <h3>個人化頭像</h3>
+              <p>Logo 使用獨立頭像圖片，圓形裁切顯示。</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-palette fa-2x"></i></div>
+            <div>
+              <h3>專業圖標</h3>
+              <p>Font Awesome 圖標清晰專業。</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon"><i class="fas fa-film fa-2x"></i></div>
+            <div>
+              <h3>流暢動畫</h3>
+              <p>使用 cubic-bezier 緩動函數，動畫自然順滑。</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-mobile-alt fa-2x"></i>
+            </div>
+            <div>
+              <h3>完美響應</h3>
+              <p>手機、平板、桌面完美適應。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("collapsed");
+      }
+    </script>
+  </body>
+</html>
